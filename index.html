@@ -29,11 +29,14 @@ function windows(now=new Date()){
  const day=parts.year+'-'+parts.month+'-'+parts.day;
  const weekday=new Date(day+'T12:00:00Z').getUTCDay();
  if(weekday===2||weekday===3)return [];
- const earliest=Number(parts.hour)*60+Number(parts.minute)+60;
+ const currentMinute=Number(parts.hour)*60+Number(parts.minute);
  const clock=minute=>String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');
  const slots=[];
  for(let start=7*60;start+30<=13*60;start+=30){
-   if(start>=earliest)slots.push({key:day+'T'+clock(start),label:clock(start)+'–'+clock(start+30)});
+   const end=start+30;
+   if(currentMinute>=end)continue;
+   const from=currentMinute>start?tr('Nu','Now'):clock(start);
+   slots.push({key:day+'T'+clock(start),label:from+'–'+clock(end)});
  }
  return slots;
 }
